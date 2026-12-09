@@ -1,0 +1,50 @@
+.bukti { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 11px; color: #2E2320; line-height: 1.5; }
+.bukti table { border-collapse: collapse; }
+
+/* Kop */
+.bukti .kop { width: 100%; }
+.bukti .kop td { vertical-align: middle; }
+.bukti .kop .logo-cell { width: 80px; }
+.bukti .kop img { width: 66px; height: 66px; }
+.bukti .kop .teks { text-align: center; }
+.bukti .sekolah { font-size: 17px; font-weight: bold; color: #3A2415; letter-spacing: 0.5px; }
+.bukti .alamat { margin-top: 3px; font-size: 10px; color: #5A4636; line-height: 1.45; }
+.bukti .garis { height: 0; margin: 10px 0 16px; border-top: 3px double #3A2415; }
+
+/* Judul */
+.bukti .judul { text-align: center; font-size: 15px; font-weight: bold; color: #3A2415; letter-spacing: 1px; }
+.bukti .nomor { margin-top: 3px; text-align: center; font-size: 12px; }
+.bukti .status {
+    width: 170px; margin: 10px auto 12px; padding: 5px 0; text-align: center;
+    border: 2px solid #17653B; color: #17653B;
+    font-size: 13px; font-weight: bold; letter-spacing: 3px;
+}
+
+/* Data */
+.bukti .bagian {
+    margin: 14px 0 6px; padding-bottom: 3px;
+    border-bottom: 1.5px solid #F7B92B;
+    font-size: 11px; font-weight: bold; color: #3A2415;
+    text-transform: uppercase; letter-spacing: 0.5px;
+}
+.bukti .data { width: 100%; }
+.bukti .data td { padding: 3px 0; vertical-align: top; }
+.bukti .data .label { width: 150px; color: #5A4636; }
+.bukti .data .sep { width: 12px; }
+.bukti .data .nilai { font-weight: bold; }
+
+/* Informasi daftar ulang */
+.bukti .info {
+    margin-top: 6px; padding: 8px 10px;
+    background: #FFF4D6; border: 1px solid #F6DD9A;
+    line-height: 1.6;
+}
+
+/* Penutup */
+.bukti .penutup { width: 100%; margin-top: 18px; }
+.bukti .penutup td { vertical-align: top; }
+.bukti .kiri { width: 58%; font-size: 10px; color: #5A4636; }
+.bukti .ttd { width: 42%; text-align: center; }
+.bukti .ttd .ruang { height: 62px; }
+.bukti .ttd .garis-ttd { width: 160px; margin: 0 auto; border-top: 1px solid #2E2320; }
+.bukti .ttd .ket { margin-top: 3px; font-size: 10px; color: #5A4636; }

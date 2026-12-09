@@ -1,0 +1,94 @@
+/* =========================================
+   beranda.css : halaman depan (berdiri sendiri)
+   ========================================= */
+
+:root {
+    --gold:      #F7B92B;
+    --gold-soft: #FFD670;
+    --gold-tint: #FFF4D6;
+    --gold-wash: #FFFAEC;
+    --brown:     #4A2C2A;
+    --ink:       #3A2415;
+    --text:      #2E2320;
+    --muted:     #7A6A5F;
+    --white:     #FFFFFF;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ---------- Latar ---------- */
+.page {
+    position: relative; overflow: hidden;
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px 20px;
+    background: linear-gradient(160deg, var(--gold-soft) 0%, var(--gold) 100%);
+}
+.page::before, .page::after {
+    content: ""; position: absolute; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22); pointer-events: none;
+}
+.page::before { width: 460px; height: 460px; right: -150px; top: -170px; }
+.page::after  { width: 360px; height: 360px; left: -120px; bottom: -140px; }
+
+.inner { position: relative; z-index: 1; width: 100%; max-width: 400px; padding-top: 40px; }
+
+/* ---------- Kartu ---------- */
+.card {
+    position: relative;
+    background: var(--white);
+    border-radius: 22px;
+    padding: 58px 28px 28px;
+    text-align: center;
+    box-shadow: 0 28px 48px -20px rgba(58, 36, 21, 0.45);
+}
+@media (max-width: 480px) { .card { padding: 54px 20px 22px; } }
+
+.badge {
+    position: absolute; left: 50%; top: -40px; transform: translateX(-50%);
+    width: 80px; height: 80px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    background: var(--white); border: 5px solid var(--gold-tint);
+    box-shadow: 0 10px 20px -8px rgba(58, 36, 21, 0.4);
+}
+.badge img { width: 100%; height: 100%; object-fit: contain; }
+.badge svg { width: 36px; height: 36px; stroke: var(--brown); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Tulisan ---------- */
+.school { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.title  { margin-top: 8px; font-size: 30px; line-height: 1.2; font-weight: 800; color: var(--ink); }
+.sub    { margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+/* ---------- Status pendaftaran ---------- */
+.chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 22px; padding: 8px 16px; border-radius: 99px;
+    font-size: 13px; font-weight: 700; line-height: 1.4;
+}
+.chip i { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; background: currentColor; }
+.chip-ok   { background: #DCF5E6; color: #17653B; }
+.chip-warn { background: var(--gold-tint); color: #8A5A00; }
+.chip-no   { background: #FDE4E1; color: #9B2C20; }
+
+/* ---------- Tombol ---------- */
+.actions { display: flex; flex-direction: column; gap: 12px; margin-top: 26px; }
+.btn {
+    display: block; width: 100%; padding: 14px 20px;
+    border-radius: 12px; font-size: 15px; font-weight: 700; text-align: center;
+    transition: background-color .2s, transform .2s;
+}
+.btn-solid {
+    background: var(--brown); color: var(--white);
+    box-shadow: 0 8px 16px -8px rgba(74, 44, 42, 0.7);
+}
+.btn-solid:hover { background: #382120; transform: translateY(-1px); }
+.btn-outline { border: 1.5px solid var(--brown); color: var(--brown); }
+.btn-outline:hover { background: var(--gold-wash); }

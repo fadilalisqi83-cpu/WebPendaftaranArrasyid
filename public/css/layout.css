@@ -1,0 +1,165 @@
+/* =========================================
+   user.css : CSS bersama semua halaman user
+   (warna, sidebar, header, kartu, tombol)
+   ========================================= */
+
+/* ---------- 0. PALET WARNA (ubah warna cukup di sini) ---------- */
+:root {
+    --gold:        #F7B92B;   /* kuning utama */
+    --gold-soft:   #FFD670;   /* kuning muda (gradasi) */
+    --gold-tint:   #FFF4D6;   /* latar tipis: menu aktif, badge */
+    --gold-wash:   #FFFAEC;   /* hover */
+    --brown:       #4A2C2A;   /* cokelat: tombol & aksen kecil */
+    --ink:         #3A2415;   /* teks judul */
+    --text:        #2E2320;   /* teks isi */
+    --muted:       #7A6A5F;   /* teks keterangan */
+    --line:        #EFE6D6;   /* garis tepi */
+    --line-soft:   #F6EFE2;   /* garis tipis dalam kartu */
+    --page:        #FBF8F3;   /* latar halaman (putih hangat) */
+    --white:       #FFFFFF;
+}
+
+/* ---------- 1. RESET & BASE ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[x-cloak] { display: none !important; }
+
+body {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    background-color: var(--page);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+ul, ol { list-style: none; }
+button { border: none; background: none; cursor: pointer; font-family: inherit; color: inherit; }
+
+/* ---------- 2. LAYOUT UTAMA ---------- */
+.app-layout { display: flex; min-height: 100vh; }
+
+/* ---------- 3. SIDEBAR & OVERLAY MOBILE ---------- */
+.mobile-overlay {
+    position: fixed; inset: 0; z-index: 30;
+    background-color: rgba(58, 36, 21, 0.35);
+}
+@media (min-width: 1024px) { .mobile-overlay { display: none !important; } }
+
+.sidebar {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 40;
+    width: 256px; display: flex; flex-direction: column;
+    background: var(--white);
+    border-right: 1px solid var(--line);
+    transition: transform 0.3s ease;
+    transform: translateX(-100%);
+}
+.sidebar.open { transform: translateX(0); }
+@media (min-width: 1024px) {
+    .sidebar { position: sticky; top: 0; height: 100vh; transform: translateX(0); }
+}
+
+.sidebar-header { display: flex; align-items: center; gap: 12px; padding: 24px; }
+.sidebar-logo {
+    display: flex; align-items: center; justify-content: center;
+    height: 36px; width: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+    color: var(--brown);
+    font-size: 18px; font-weight: 800;
+}
+.sidebar-title { font-size: 18px; font-weight: 700; color: var(--ink); }
+
+.sidebar-nav {
+    flex: 1; display: flex; flex-direction: column; gap: 4px;
+    padding: 8px 12px; font-size: 14px; font-weight: 500;
+}
+.nav-link {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px; border-radius: 10px;
+    color: var(--muted); transition: background-color .2s, color .2s;
+}
+.nav-link:hover { background-color: var(--gold-wash); color: var(--ink); }
+.nav-link.active {
+    background-color: var(--gold-tint); color: var(--ink); font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--gold);
+}
+.nav-icon { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.8; fill: none; }
+
+/* ---------- 4. HEADER ---------- */
+.main-wrapper { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+.topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 32px;
+}
+@media (max-width: 640px) { .topbar { padding: 14px 16px; } }
+
+.topbar-left { display: flex; align-items: center; gap: 12px; }
+.mobile-menu-btn { padding: 8px; border-radius: 8px; display: block; }
+.mobile-menu-btn:hover { background-color: var(--gold-wash); }
+.mobile-menu-btn svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 1.8; fill: none; display: block; }
+@media (min-width: 1024px) { .mobile-menu-btn { display: none; } }
+
+.page-title { font-size: 20px; font-weight: 700; color: var(--ink); }
+
+.topbar-right { position: relative; }
+.profile-btn { display: flex; align-items: center; gap: 12px; padding: 6px 8px; border-radius: 10px; }
+.profile-btn:hover { background-color: var(--gold-wash); }
+.profile-btn:focus-visible { outline: 2px solid var(--gold); }
+.profile-info { display: none; text-align: right; line-height: 1.25; }
+@media (min-width: 640px) { .profile-info { display: block; } }
+
+.profile-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+.profile-email { font-size: 13px; color: var(--muted); }
+.profile-avatar {
+    display: flex; align-items: center; justify-content: center;
+    height: 40px; width: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+    color: var(--brown); font-weight: 800;
+}
+.profile-caret { width: 16px; height: 16px; color: var(--muted); stroke: currentColor; stroke-width: 2; fill: none; }
+
+.dropdown-menu {
+    position: absolute; right: 0; top: 100%; margin-top: 8px; z-index: 20;
+    width: 192px; background-color: var(--white);
+    border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 12px 24px -8px rgba(58, 36, 21, 0.18);
+    overflow: hidden; font-size: 14px;
+}
+.dropdown-item { display: block; width: 100%; text-align: left; padding: 12px 16px; font-weight: 500; color: var(--text); }
+.dropdown-item:hover { background-color: var(--gold-wash); }
+.dropdown-divider { border-top: 1px solid var(--line-soft); }
+
+/* ---------- 5. AREA ISI (dipakai semua halaman) ---------- */
+.content-area { padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+@media (max-width: 640px) { .content-area { padding: 16px; } }
+
+.panel-box {
+    background-color: var(--white); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(58, 36, 21, 0.04);
+    overflow: hidden;
+}
+.panel-header { padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.panel-title { font-weight: 700; font-size: 16px; color: var(--ink); }
+
+/* ---------- 6. TOMBOL ---------- */
+.btn-primary {
+    display: inline-block;
+    background-color: var(--brown); color: var(--white);
+    padding: 11px 22px; border-radius: 10px;
+    font-size: 14px; font-weight: 700;
+    box-shadow: 0 6px 14px -6px rgba(74, 44, 42, 0.6);
+    transition: background-color .2s, transform .2s;
+}
+.btn-primary:hover { background-color: #382120; transform: translateY(-1px); }
+
+.btn-outline {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%;
+    border: 1.5px solid var(--brown); color: var(--brown);
+    padding: 10px 16px; border-radius: 10px;
+    font-size: 14px; font-weight: 700;
+    transition: background-color .2s;
+}
+.btn-outline:hover { background-color: var(--gold-wash); }
+.btn-outline svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; }
